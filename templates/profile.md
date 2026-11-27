@@ -22,6 +22,6 @@
 
 ## Conventions
 
-- Command to check exercises in a file: <!-- in the learner's language, e.g. «check» or «проверь» -->
-- Heading of the review section in exercise files: <!-- in the language of explanations, e.g. `## Review` or `## Разбор` -->
+- Command to check exercises in a file: <!-- in the learner's language, e.g. "check" or its equivalent -->
+- Heading of the review section in exercise files: <!-- in the language of explanations, e.g. `## Review` or its translation -->
 - Maintenance word (start a message with it to work on the project itself): <!-- optional, e.g. #dev; leave empty to keep the agent on English only -->
