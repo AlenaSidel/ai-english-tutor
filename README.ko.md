@@ -23,14 +23,16 @@ AI 에이전트([Claude Code](https://claude.com/claude-code), Codex 등) 안에
 ├── README.*.md                       # 번역본: ru, es, pt-BR, zh-CN, ja, ko
 ├── CLAUDE.md                         # Claude Code용으로 AGENTS.md와 README.md를 불러옴
 ├── GEMINI.md                         # Gemini CLI용으로 같은 역할
-├── .claude/skills/
+├── .agents/skills/
 │   ├── english-tutor/SKILL.md        # 튜터의 교수법(개인 데이터 없음)
 │   └── setup/SKILL.md                # 첫 실행: 학습자 폴더 생성
-├── .agents/skills                    # .claude/skills로 가는 링크(Codex, Gemini CLI, Antigravity CLI용)
+├── .claude/skills                    # .agents/skills로 가는 링크(Claude Code용)
 ├── templates/                        # 개인 파일, 수업, 연습 문제용 빈 템플릿
 ├── prompts/
 │   ├── en.md                         # 튜터와 잘 맞는 요청 예시
 │   └── <언어코드>.md                 # 학습자 언어 버전, setup이 생성(git에 포함되지 않음)
+├── English.*                         # 웹 페이지 열기: English.app(macOS), English.bat(Windows)
+├── web/                              # 웹 페이지: 수업, 연습, 과제, 채팅
 ├── LICENSE                           # MIT 라이선스
 └── users/                            # 학습자 개인 폴더(git에 포함되지 않음)
     └── <이름>/
@@ -43,7 +45,7 @@ AI 에이전트([Claude Code](https://claude.com/claude-code), Codex 등) 안에
 
 ## 파일 형식
 
-모든 파일의 견본은 `templates/`에 있습니다. 템플릿은 영어로 되어 있지만, 에이전트는 학습자 파일, 수업, 연습 문제를 만들 때 제목, 표 머리글, 안내 문구 같은 표시를 설명 언어로 씁니다.
+모든 파일의 견본은 `templates/`에 있습니다. 템플릿은 영어로 되어 있고, 학습자 파일, 수업, 연습 문제의 제목, 표 머리글, 안내 문구도 영어입니다. 모국어는 설명을 돕는 용도로만 쓰며, 수준이 높아질수록 줄어듭니다.
 
 **수업과 연습 문제.** 수업 파일과 연습 문제 파일은 이름이 같습니다: `YYYY-MM-DD-<주제>.md`. 예: `users/<이름>/lessons/2026-11-18-interview-templates.md`와 `users/<이름>/exercises/2026-11-18-interview-templates.md`. 서로 링크되어 있습니다.
 
@@ -66,6 +68,8 @@ AI 에이전트([Claude Code](https://claude.com/claude-code), Codex 등) 안에
 
 학습자 폴더가 없으면 첫 요청 때 에이전트가 설정을 제안합니다.
 
+**웹 페이지.** 프로젝트 폴더에서 `English.app`(macOS) 또는 `English.bat`(Windows)을 더블클릭하면 수업, 연습, 과제, 튜터와의 채팅이 브라우저에서 열립니다. Python 3가 필요하며, 채팅을 하려면 다음 에이전트 중 하나를 설치하고 로그인해 두어야 합니다: Claude Code, Codex, Antigravity, Cursor / Grok, Gemini CLI. 여러 개가 있으면 채팅 상단에서 선택하세요.
+
 **에이전트 없이 직접:** `users/<이름>/` 폴더를 만들고 `templates/profile.md`를 복사한 다음, `<!-- … -->` 주석 자리에 내용을 채웁니다. 나머지 파일은 첫 수업에서 에이전트가 만듭니다.
 
 ```bash
@@ -76,19 +80,19 @@ mkdir -p users/anna && cp templates/profile.md users/anna/
 
 | 에이전트 | 지침 파일 | Skills | 첫 실행 |
 |---|---|---|---|
-| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/` | `/setup` |
-| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/`(링크) | `$setup` |
+| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/`(링크) | `/setup` |
+| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` | `$setup` |
 | [Cursor](https://cursor.com) | `AGENTS.md` | `.claude/skills/`와 `.agents/skills/` | Agent 채팅에서 `/setup` |
 | [OpenCode](https://opencode.ai) | `AGENTS.md` | `.claude/skills/`와 `.agents/skills/` | `@setup` |
-| [Antigravity CLI](https://antigravity.google/docs/getting-started)(`agy`) | `AGENTS.md`와 `GEMINI.md` | `.agents/skills/`(링크) | `/setup` |
-| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/`(링크) | 명령어 없음 |
+| [Antigravity CLI](https://antigravity.google/docs/getting-started)(`agy`) | `AGENTS.md`와 `GEMINI.md` | `.agents/skills/` | `/setup` |
+| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/` | 명령어 없음 |
 
-Claude Code와 Codex에서 테스트했습니다. 나머지 에이전트는 공식 문서를 바탕으로 정리했습니다.
+Claude Code와 Codex에서 테스트했고, 웹 페이지에서는 Antigravity와 Cursor / Grok도 확인했습니다. 나머지 에이전트는 공식 문서를 바탕으로 정리했습니다.
 
-어느 에이전트에서든 첫 실행 때 "시작하자"라고만 써도 됩니다. `.agents/skills/`는 `.claude/skills/`로 가는 링크라서 skill 파일은 같습니다. 에이전트가 skills를 스스로 찾지 못하면 `AGENTS.md`에 적힌 경로로 엽니다.
+어느 에이전트에서든 첫 실행 때 "시작하자"라고만 써도 됩니다. `.claude/skills/`는 `.agents/skills/`로 가는 링크라서 skill 파일은 같습니다. 에이전트가 skills를 스스로 찾지 못하면 `AGENTS.md`에 적힌 경로로 엽니다.
 
 - **Claude Code:** `AGENTS.md`와 `.agents/skills/`를 스스로 읽지 않기 때문에 `CLAUDE.md`가 필요합니다. `CLAUDE.md`는 `@`로 `AGENTS.md`와 `README.md`를 불러옵니다. Skills는 `.claude/skills/`에서 자동으로 불러오며, 에이전트가 설명을 보고 사용합니다. 각 skill은 슬래시 명령어로도 쓸 수 있습니다(`/setup`, `/english-tutor`).
-- **Cursor:** Agent 채팅에서 공부하세요. 다른 모드에서는 규칙과 skills가 보장되지 않습니다. Cursor는 각 skill을 두 번 인식합니다. 이 때문에 문제가 생기면(`/` 목록에 skill이 중복으로 보이거나 엉뚱한 skill이 동작하면) `.agents/skills` 링크를 삭제하세요. Codex, Gemini CLI, Antigravity CLI는 `AGENTS.md`의 경로로 skills를 찾습니다. `.claude/skills/`는 삭제하지 마세요. 실제 skill 파일이 여기에 있습니다.
+- **Cursor:** Agent 채팅에서 공부하세요. 다른 모드에서는 규칙과 skills가 보장되지 않습니다. Cursor는 각 skill을 두 번 인식합니다. 이 때문에 문제가 생기면(`/` 목록에 skill이 중복으로 보이거나 엉뚱한 skill이 동작하면) `.claude/skills` 링크를 삭제하세요. Claude Code는 `AGENTS.md`의 경로로 skills를 찾습니다. `.agents/skills/`는 삭제하지 마세요. 실제 skill 파일이 여기에 있습니다.
 - **Gemini CLI:** 2026년 6월 18일부터 무료 요금제와 Google AI Pro / Ultra 구독에서는 Antigravity CLI로 대체되었습니다. 유료 API 키나 엔터프라이즈 라이선스로는 계속 쓸 수 있습니다. skill을 불러오기 전에 허락을 구합니다.
 
 ## 개인 설정

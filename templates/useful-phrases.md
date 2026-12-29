@@ -4,5 +4,5 @@ Phrases picked up during lessons and conversations.
 
 ## <!-- Topic -->
 
-| Phrase | Translation | When to use |
-|---|---|---|
+| Phrase | Meaning | Translation | When to use |
+|---|---|---|---|

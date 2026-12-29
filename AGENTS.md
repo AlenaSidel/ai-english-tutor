@@ -24,11 +24,11 @@ If a request can be turned into an English task (for example, "write an email to
 
 1. Read `README.md`: it describes the project structure, where files live and how they are formatted.
 2. Find the learner's folder in `users/`:
-   - no folder — this is the first run: follow `.claude/skills/setup/SKILL.md` and only then start the session;
+   - no folder — this is the first run: follow `.agents/skills/setup/SKILL.md` and only then start the session;
    - one folder — work with it;
    - several folders — ask who is studying.
 3. Read `users/<name>/profile.md`: the learner's personal details — native language, level, goals, profession.
-4. For English-related tasks, follow the `.claude/skills/english-tutor/SKILL.md` skill (the tutor's method). Agents that do not support skills read this file directly.
+4. For English-related tasks, follow the `.agents/skills/english-tutor/SKILL.md` skill (the tutor's method). Agents that do not support skills read this file directly.
 
 If rules conflict, the learner's direct request in the conversation takes priority, then this file, then the skill. Exception: the "English only" section — a direct request does not override it.
 
@@ -37,11 +37,16 @@ If rules conflict, the learner's direct request in the conversation takes priori
 Everything personal — profile, lessons, exercises, progress — is stored only in the learner's folder `users/<name>/`. Lessons are built from the profile, and their examples are personal. Do not write personal data to shared files (`templates/`, `prompts/`, the skills, the READMEs).
 
 **Without asking:**
-- If a required file or learner folder is missing (progress log, phrases file, `lessons/`, `exercises/`), create it from the shared `templates/`, with labels translated into the language of explanations, as described in `.claude/skills/setup/SKILL.md`.
-- New lesson: theory goes to `users/<name>/lessons/` (format: `templates/lesson.md`), exercises to `users/<name>/exercises/` (format: `templates/exercise.md`), with identical file names. Write the labels (headings, captions, instructions) in the language of explanations; the review heading is the one from the profile. Use the same wording as in the learner's earlier lessons and exercises, so labels stay consistent. Add links to both files to the progress log.
+- If a required file or learner folder is missing (progress log, phrases file, `lessons/`, `exercises/`), create it from the shared `templates/`, with labels in English, as described in `.agents/skills/setup/SKILL.md`.
+- New lesson: theory goes to `users/<name>/lessons/` (format: `templates/lesson.md`), exercises to `users/<name>/exercises/` (format: `templates/exercise.md`), with identical file names. Write the titles and labels (headings, captions, instructions) in English; the review heading is the one from the profile. Use the same wording as in the learner's earlier lessons and exercises, so labels stay consistent. Add links to both files to the progress log.
+- In examples, put the studied words in **bold**. If an example needs a translation, put it on the next line, starting with `— `; in a table cell, put any translation or note in the native language after ` — `. The page hides it until the learner asks for it.
+- The web page may show a table as cards, with only the first column visible until the learner clicks. Put the form or phrase there, with anything the learner needs to see at once.
+- Number exercise items continuously through the file, without restarting in each section.
 - After exercises, corrections, new vocabulary or grammar, update the progress log.
 - Write all dates in the learner's files as `YYYY-MM-DD`, the same as in file names.
 - Never overwrite an existing lesson or exercise file. If the name is taken, add a number: `2026-11-20-revision-2.md`, `-3`, and so on.
+- If the learner asks to redo a lesson, change it in the same files; if the exercise already has answers, ask first and keep them.
+- If the learner is unhappy with a lesson, change only what they named and keep the rest. If it is not clear what is wrong, ask one short question before editing. Do not remove forms, examples or other content the learner asked for without asking.
 - When the learner says the check command (see the profile), read the answers from the exercise file and write the review into the same file.
 - A useful phrase from a conversation outside a lesson: add it to the learner's useful phrases file.
 

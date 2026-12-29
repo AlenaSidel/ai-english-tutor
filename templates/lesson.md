@@ -5,8 +5,8 @@
 ## <!-- Patterns / Rule / Vocabulary -->
 
 ### 1. <!-- pattern -->
-> <!-- English example -->
-> <!-- translation into the language of explanations -->
+> <!-- English example, studied words in **bold** -->
+> — <!-- translation into the native language, only if needed -->
 
 ⚠️ <!-- typical mistake: ~~wrong~~ → right, short explanation -->
 

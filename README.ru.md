@@ -23,14 +23,16 @@
 ├── README.*.md                       # переводы: ru, es, pt-BR, zh-CN, ja, ko
 ├── CLAUDE.md                         # подключает AGENTS.md и README.md для Claude Code
 ├── GEMINI.md                         # то же для Gemini CLI
-├── .claude/skills/
+├── .agents/skills/
 │   ├── english-tutor/SKILL.md        # методика тьютора (без личных данных)
 │   └── setup/SKILL.md                # первый запуск: создание папки ученика
-├── .agents/skills                    # ссылка на .claude/skills (для Codex, Gemini CLI, Antigravity CLI)
+├── .claude/skills                    # ссылка на .agents/skills (для Claude Code)
 ├── templates/                        # пустые заготовки личных файлов, урока и задания
 ├── prompts/
 │   ├── en.md                         # удачные запросы к тьютору
 │   └── <код>.md                      # то же на языке ученика, создаёт setup (не попадает в git)
+├── English.*                         # открывает веб-страницу: English.app (macOS), English.bat (Windows)
+├── web/                              # веб-страница: уроки, практика, задания, чат
 ├── LICENSE                           # лицензия MIT
 └── users/                            # личные папки учеников (не попадают в git)
     └── <имя>/
@@ -43,7 +45,7 @@
 
 ## Как оформлены файлы
 
-Образцы всех файлов — в `templates/`. Шаблоны на английском; создавая файлы ученика, уроки и задания, агент пишет подписи (заголовки, шапки таблиц, пояснения) на языке объяснений.
+Образцы всех файлов — в `templates/`. Шаблоны на английском; подписи (заголовки, шапки таблиц, пояснения) в файлах ученика, уроках и заданиях тоже на английском. Родной язык — только подсказка в объяснениях, и чем выше уровень, тем его меньше.
 
 **Уроки и задания.** Файлы урока и заданий называются одинаково: `YYYY-MM-DD-<тема>.md`, например `users/<имя>/lessons/2026-11-18-interview-templates.md` и `users/<имя>/exercises/2026-11-18-interview-templates.md`. Они ссылаются друг на друга.
 
@@ -66,6 +68,8 @@
 
 Если папки ученика нет, агент сам предложит настройку при первом запросе.
 
+**Веб-страница.** Откройте двойным щелчком `English.app` (macOS) или `English.bat` (Windows) в папке проекта. Уроки, практика, задания и чат с репетитором откроются в браузере. Нужен Python 3, а для чата — один из агентов, установленный и с выполненным входом: Claude Code, Codex, Antigravity, Cursor / Grok или Gemini CLI. Если их несколько, выберите нужного в верхней части чата.
+
 **Вручную, без агента:** создайте папку `users/<имя>/`, скопируйте в неё `templates/profile.md` и заполните поля вместо комментариев `<!-- … -->`. Остальные файлы агент создаст сам на первом занятии.
 
 ```bash
@@ -76,19 +80,19 @@ mkdir -p users/anna && cp templates/profile.md users/anna/
 
 | Агент | Инструкции | Скиллы | Первый запуск |
 |---|---|---|---|
-| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/` | `/setup` |
-| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` (ссылка) | `$setup` |
+| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/` (ссылка) | `/setup` |
+| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` | `$setup` |
 | [Cursor](https://cursor.com) | `AGENTS.md` | `.claude/skills/` и `.agents/skills/` | `/setup` в чате Agent |
 | [OpenCode](https://opencode.ai) | `AGENTS.md` | `.claude/skills/` и `.agents/skills/` | `@setup` |
-| [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`) | `AGENTS.md` и `GEMINI.md` | `.agents/skills/` (ссылка) | `/setup` |
-| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/` (ссылка) | команды нет |
+| [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`) | `AGENTS.md` и `GEMINI.md` | `.agents/skills/` | `/setup` |
+| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/` | команды нет |
 
-Проверено в Claude Code и Codex; остальные агенты описаны по документации.
+Проверено в Claude Code и Codex, а на веб-странице также с Antigravity и Cursor / Grok; остальные агенты описаны по документации.
 
-Во всех агентах для первого запуска можно просто написать «Давай начнём». `.agents/skills/` — ссылка на `.claude/skills/`, файлы скиллов одни и те же. Если агент скиллы не нашёл, он откроет их по путям из `AGENTS.md`.
+Во всех агентах для первого запуска можно просто написать «Давай начнём». `.claude/skills/` — ссылка на `.agents/skills/`, файлы скиллов одни и те же. Если агент скиллы не нашёл, он откроет их по путям из `AGENTS.md`.
 
 - **Claude Code:** `AGENTS.md` и `.agents/skills/` сам не читает, поэтому нужен `CLAUDE.md`: он подключает `AGENTS.md` и `README.md` через `@`. Скиллы подхватываются из `.claude/skills/` автоматически: агент включает их по описанию, а каждый скилл доступен как слэш-команда (`/setup`, `/english-tutor`).
-- **Cursor:** занимайтесь в чате Agent — в остальных режимах правила и скиллы не гарантированы. Cursor видит каждый скилл дважды. Если из-за этого начнутся сбои (скиллы двоятся в списке `/`, срабатывают не те), удалите ссылку `.agents/skills`: Codex, Gemini CLI и Antigravity CLI найдут скиллы по путям из `AGENTS.md`. Папку `.claude/skills/` не удаляйте: в ней настоящие файлы скиллов.
+- **Cursor:** занимайтесь в чате Agent — в остальных режимах правила и скиллы не гарантированы. Cursor видит каждый скилл дважды. Если из-за этого начнутся сбои (скиллы двоятся в списке `/`, срабатывают не те), удалите ссылку `.claude/skills`: Claude Code найдёт скиллы по путям из `AGENTS.md`. Папку `.agents/skills/` не удаляйте: в ней настоящие файлы скиллов.
 - **Gemini CLI:** с 18 июня 2026 года заменён на Antigravity CLI для бесплатного тарифа и подписок Google AI Pro / Ultra; с платным API-ключом или корпоративной лицензией продолжает работать. Перед загрузкой скилла спрашивает разрешение.
 
 ## Персонализация

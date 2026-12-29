@@ -23,14 +23,16 @@ AI エージェント（[Claude Code](https://claude.com/claude-code)、Codex �
 ├── README.*.md                       # 翻訳版：ru、es、pt-BR、zh-CN、ja、ko
 ├── CLAUDE.md                         # Claude Code 用に AGENTS.md と README.md を読み込む
 ├── GEMINI.md                         # Gemini CLI 用に同じことをする
-├── .claude/skills/
+├── .agents/skills/
 │   ├── english-tutor/SKILL.md        # チューターの教え方（個人データなし）
 │   └── setup/SKILL.md                # 初回起動：学習者フォルダを作成
-├── .agents/skills                    # .claude/skills へのリンク（Codex、Gemini CLI、Antigravity CLI 用）
+├── .claude/skills                    # .agents/skills へのリンク（Claude Code 用）
 ├── templates/                        # 個人ファイル、レッスン、練習問題の空のテンプレート
 ├── prompts/
 │   ├── en.md                         # チューターとうまく使えるリクエスト例
 │   └── <言語コード>.md               # 学習者の言語版、setup が作成（git 管理外）
+├── English.*                         # ウェブページを開く：English.app（macOS）、English.bat（Windows）
+├── web/                              # ウェブページ：レッスン、練習、課題、チャット
 ├── LICENSE                           # MIT ライセンス
 └── users/                            # 学習者ごとの個人フォルダ（git 管理外）
     └── <名前>/
@@ -43,7 +45,7 @@ AI エージェント（[Claude Code](https://claude.com/claude-code)、Codex �
 
 ## ファイル形式
 
-すべてのファイルの見本は `templates/` にあります。テンプレートは英語ですが、エージェントは学習者のファイル、レッスン、練習問題を作るとき、見出しや表の項目名、指示文などを解説言語で書きます。
+すべてのファイルの見本は `templates/` にあります。テンプレートは英語で、学習者のファイル、レッスン、練習問題の見出しや表の項目名、指示文も英語です。母語は解説の補助としてだけ使い、レベルが上がるほど少なくなります。
 
 **レッスンと練習問題。** レッスンとその練習問題は同じファイル名です：`YYYY-MM-DD-<トピック>.md`。例：`users/<名前>/lessons/2026-11-18-interview-templates.md` と `users/<名前>/exercises/2026-11-18-interview-templates.md`。互いにリンクしています。
 
@@ -66,6 +68,8 @@ AI エージェント（[Claude Code](https://claude.com/claude-code)、Codex �
 
 学習者フォルダがない場合、最初のリクエストでエージェントがセットアップを提案します。
 
+**ウェブページ。** プロジェクトフォルダの `English.app`（macOS）または `English.bat`（Windows）をダブルクリックすると、レッスン、練習、課題、チューターとのチャットがブラウザで開きます。Python 3 が必要です。チャットには、次のエージェントのいずれかをインストールしてサインインしておく必要があります：Claude Code、Codex、Antigravity、Cursor / Grok、Gemini CLI。複数ある場合は、チャットの上部で選べます。
+
 **エージェントを使わず手動で：** フォルダ `users/<名前>/` を作り、`templates/profile.md` をコピーして、`<!-- … -->` のコメントの代わりに項目を記入します。ほかのファイルは最初のレッスンでエージェントが作ります。
 
 ```bash
@@ -76,19 +80,19 @@ mkdir -p users/anna && cp templates/profile.md users/anna/
 
 | エージェント | 指示ファイル | Skills | 初回起動 |
 |---|---|---|---|
-| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`、`README.md` | `.claude/skills/` | `/setup` |
-| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/`（リンク） | `$setup` |
+| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`、`README.md` | `.claude/skills/`（リンク） | `/setup` |
+| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` | `$setup` |
 | [Cursor](https://cursor.com) | `AGENTS.md` | `.claude/skills/` と `.agents/skills/` | Agent チャットで `/setup` |
 | [OpenCode](https://opencode.ai) | `AGENTS.md` | `.claude/skills/` と `.agents/skills/` | `@setup` |
-| [Antigravity CLI](https://antigravity.google/docs/getting-started)（`agy`） | `AGENTS.md` と `GEMINI.md` | `.agents/skills/`（リンク） | `/setup` |
-| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`、`README.md` | `.agents/skills/`（リンク） | コマンドなし |
+| [Antigravity CLI](https://antigravity.google/docs/getting-started)（`agy`） | `AGENTS.md` と `GEMINI.md` | `.agents/skills/` | `/setup` |
+| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`、`README.md` | `.agents/skills/` | コマンドなし |
 
-Claude Code と Codex で動作確認済みです。その他のエージェントは公式ドキュメントに基づいて記載しています。
+Claude Code と Codex で動作確認済みです。ウェブページでは Antigravity と Cursor / Grok でも確認しています。その他のエージェントは公式ドキュメントに基づいて記載しています。
 
-どのエージェントでも、初回起動は「始めましょう」と書くだけで大丈夫です。`.agents/skills/` は `.claude/skills/` へのリンクなので、skill のファイルは同じものです。エージェントが skills を自動で見つけられない場合は、`AGENTS.md` に書かれたパスから開きます。
+どのエージェントでも、初回起動は「始めましょう」と書くだけで大丈夫です。`.claude/skills/` は `.agents/skills/` へのリンクなので、skill のファイルは同じものです。エージェントが skills を自動で見つけられない場合は、`AGENTS.md` に書かれたパスから開きます。
 
 - **Claude Code：** `AGENTS.md` と `.agents/skills/` を自分では読まないため、`CLAUDE.md` が必要です。`CLAUDE.md` は `@` で `AGENTS.md` と `README.md` を読み込みます。Skills は `.claude/skills/` から自動で読み込まれ、説明文に応じて使われます。各 skill はスラッシュコマンドとしても使えます（`/setup`、`/english-tutor`）。
-- **Cursor：** Agent チャットで学習してください。ほかのモードではルールや skills が効くとは限りません。Cursor は各 skill を2回認識します。これが原因で問題が起きたら（`/` の一覧に skill が重複して出る、違う skill が動く）、リンク `.agents/skills` を削除してください。Codex、Gemini CLI、Antigravity CLI は `AGENTS.md` のパスから skills を見つけます。`.claude/skills/` は削除しないでください。skill の実ファイルはそこにあります。
+- **Cursor：** Agent チャットで学習してください。ほかのモードではルールや skills が効くとは限りません。Cursor は各 skill を2回認識します。これが原因で問題が起きたら（`/` の一覧に skill が重複して出る、違う skill が動く）、リンク `.claude/skills` を削除してください。Claude Code は `AGENTS.md` のパスから skills を見つけます。`.agents/skills/` は削除しないでください。skill の実ファイルはそこにあります。
 - **Gemini CLI：** 2026年6月18日から、無料プランと Google AI Pro / Ultra のサブスクリプションでは Antigravity CLI に置き換えられました。有料の API キーやエンタープライズライセンスでは引き続き使えます。skill を読み込む前に許可を求めます。
 
 ## カスタマイズ

@@ -23,14 +23,16 @@
 ├── README.*.md                       # 翻译版本：ru、es、pt-BR、zh-CN、ja、ko
 ├── CLAUDE.md                         # 为 Claude Code 加载 AGENTS.md 和 README.md
 ├── GEMINI.md                         # 为 Gemini CLI 做同样的事
-├── .claude/skills/
+├── .agents/skills/
 │   ├── english-tutor/SKILL.md        # 老师的教学方法（不含个人数据）
 │   └── setup/SKILL.md                # 首次运行：创建学员文件夹
-├── .agents/skills                    # 指向 .claude/skills 的链接（供 Codex、Gemini CLI、Antigravity CLI 使用）
+├── .claude/skills                    # 指向 .agents/skills 的链接（供 Claude Code 使用）
 ├── templates/                        # 个人文件、课程和练习的空白模板
 ├── prompts/
 │   ├── en.md                         # 与老师配合效果好的请求示例
 │   └── <语言代码>.md                 # 学员母语版本，由 setup 生成（不纳入 git）
+├── English.*                         # 打开网页：English.app（macOS）、English.bat（Windows）
+├── web/                              # 网页：课程、练习、作业、聊天
 ├── LICENSE                           # MIT 许可证
 └── users/                            # 学员的个人文件夹（不纳入 git）
     └── <名字>/
@@ -43,7 +45,7 @@
 
 ## 文件格式
 
-所有文件的示例都在 `templates/` 里。模板是英文的；智能体在创建学员文件、课程和练习时，会用讲解语言书写各处标签（标题、表头、说明）。
+所有文件的示例都在 `templates/` 里。模板是英文的；学员文件、课程和练习中的标签（标题、表头、说明）也用英文。母语只在讲解中起辅助作用，水平越高，用得越少。
 
 **课程和练习。** 同一节课的课程文件和练习文件同名：`YYYY-MM-DD-<主题>.md`，例如 `users/<名字>/lessons/2026-11-18-interview-templates.md` 和 `users/<名字>/exercises/2026-11-18-interview-templates.md`。两者互相链接。
 
@@ -66,6 +68,8 @@
 
 如果还没有学员文件夹，智能体会在你第一次提出请求时建议先进行设置。
 
+**网页。** 在项目文件夹中双击 `English.app`（macOS）或 `English.bat`（Windows），课程、练习、作业以及与老师的聊天就会在浏览器中打开。需要 Python 3；要使用聊天，还需安装并登录以下任一智能体：Claude Code、Codex、Antigravity、Cursor / Grok 或 Gemini CLI。如果装了多个，可在聊天窗口顶部选择。
+
 **不用智能体，手动设置：** 创建文件夹 `users/<名字>/`，把 `templates/profile.md` 复制进去，并把 `<!-- … -->` 注释替换成你的信息。其余文件智能体会在第一节课时创建。
 
 ```bash
@@ -76,19 +80,19 @@ mkdir -p users/anna && cp templates/profile.md users/anna/
 
 | 智能体 | 指令文件 | Skills | 首次运行 |
 |---|---|---|---|
-| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`、`README.md` | `.claude/skills/` | `/setup` |
-| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/`（链接） | `$setup` |
+| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`、`README.md` | `.claude/skills/`（链接） | `/setup` |
+| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` | `$setup` |
 | [Cursor](https://cursor.com) | `AGENTS.md` | `.claude/skills/` 和 `.agents/skills/` | 在 Agent 聊天中输入 `/setup` |
 | [OpenCode](https://opencode.ai) | `AGENTS.md` | `.claude/skills/` 和 `.agents/skills/` | `@setup` |
-| [Antigravity CLI](https://antigravity.google/docs/getting-started)（`agy`） | `AGENTS.md` 和 `GEMINI.md` | `.agents/skills/`（链接） | `/setup` |
-| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`、`README.md` | `.agents/skills/`（链接） | 无指令 |
+| [Antigravity CLI](https://antigravity.google/docs/getting-started)（`agy`） | `AGENTS.md` 和 `GEMINI.md` | `.agents/skills/` | `/setup` |
+| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`、`README.md` | `.agents/skills/` | 无指令 |
 
-已在 Claude Code 和 Codex 中测试；其他智能体根据其官方文档描述。
+已在 Claude Code 和 Codex 中测试，网页上还测试了 Antigravity 和 Cursor / Grok；其他智能体根据其官方文档描述。
 
-在任何智能体中，首次运行时都可以直接说“我们开始吧”。`.agents/skills/` 是指向 `.claude/skills/` 的链接，所以 skill 文件是同一份。如果某个智能体没有自动发现 skills，它会按照 `AGENTS.md` 中的路径打开它们。
+在任何智能体中，首次运行时都可以直接说“我们开始吧”。`.claude/skills/` 是指向 `.agents/skills/` 的链接，所以 skill 文件是同一份。如果某个智能体没有自动发现 skills，它会按照 `AGENTS.md` 中的路径打开它们。
 
 - **Claude Code：** 不会自动读取 `AGENTS.md` 和 `.agents/skills/`，因此需要 `CLAUDE.md`，它通过 `@` 加载 `AGENTS.md` 和 `README.md`。Skills 会从 `.claude/skills/` 自动加载：智能体根据描述启用它们，每个 skill 也可以作为斜杠命令使用（`/setup`、`/english-tutor`）。
-- **Cursor：** 请在 Agent 聊天中学习，其他模式下不保证规则和 skills 生效。Cursor 会把每个 skill 看到两次。如果因此出现问题（`/` 列表中出现重复的 skill，或启用了错误的 skill），请删除链接 `.agents/skills`：Codex、Gemini CLI 和 Antigravity CLI 会通过 `AGENTS.md` 中的路径找到 skills。不要删除 `.claude/skills/`，真正的 skill 文件在那里。
+- **Cursor：** 请在 Agent 聊天中学习，其他模式下不保证规则和 skills 生效。Cursor 会把每个 skill 看到两次。如果因此出现问题（`/` 列表中出现重复的 skill，或启用了错误的 skill），请删除链接 `.claude/skills`：Claude Code 会通过 `AGENTS.md` 中的路径找到 skills。不要删除 `.agents/skills/`，真正的 skill 文件在那里。
 - **Gemini CLI：** 自 2026 年 6 月 18 日起，免费版和 Google AI Pro / Ultra 订阅用户改用 Antigravity CLI；使用付费 API 密钥或企业许可证仍可继续使用。加载 skill 前会请求许可。
 
 ## 个性化

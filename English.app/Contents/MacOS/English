@@ -1,0 +1,19 @@
+#!/bin/bash
+# Double-click: start the exercise page in the background and open it.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+project="$(cd "$(dirname "$0")/../../.." && pwd)"
+url="http://localhost:8765/"
+running() { curl -fs --max-time 2 -o /dev/null "${url}api/index"; }
+
+if ! running; then
+  nohup python3 "$project/web/server.py" --no-open >/dev/null 2>&1 </dev/null &
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    sleep 0.25
+    running && break
+  done
+fi
+if running; then
+  open "$url"
+else
+  osascript -e 'display alert "English" message "The page did not start. Check that Python 3 is installed and the English app is in the project folder."'
+fi

@@ -23,14 +23,16 @@ There are two modes: **general English** (everyday topics) and **professional En
 ├── README.*.md                       # translations: ru, es, pt-BR, zh-CN, ja, ko
 ├── CLAUDE.md                         # loads AGENTS.md and README.md for Claude Code
 ├── GEMINI.md                         # the same for Gemini CLI
-├── .claude/skills/
+├── .agents/skills/
 │   ├── english-tutor/SKILL.md        # the tutor's method (no personal data)
 │   └── setup/SKILL.md                # first run: creating the learner's folder
-├── .agents/skills                    # link to .claude/skills (for Codex, Gemini CLI, Antigravity CLI)
+├── .claude/skills                    # link to .agents/skills (for Claude Code)
 ├── templates/                        # blank templates for personal files, lessons and exercises
 ├── prompts/
 │   ├── en.md                         # requests that work well with the tutor
 │   └── <code>.md                     # the same in the learner's language, created by setup (not tracked by git)
+├── English.*                         # opens the web page: English.app (macOS), English.bat (Windows)
+├── web/                              # the web page: lessons, practice, exercises, chat
 ├── LICENSE                           # MIT license
 └── users/                            # learners' personal folders (not tracked by git)
     └── <name>/
@@ -43,7 +45,7 @@ There are two modes: **general English** (everyday topics) and **professional En
 
 ## File formats
 
-Samples of all files are in `templates/`. The templates are in English; when creating a learner's files, lessons and exercises, the agent writes the labels (headings, table headers, instructions) in the language of explanations.
+Samples of all files are in `templates/`. The templates are in English; the labels (headings, table headers, instructions) in the learner's files, lessons and exercises are in English too. The native language is only a support in explanations, and the higher the level, the less of it there is.
 
 **Lessons and exercises.** A lesson file and its exercise file share the same name: `YYYY-MM-DD-<topic>.md`, for example `users/<name>/lessons/2026-11-18-interview-templates.md` and `users/<name>/exercises/2026-11-18-interview-templates.md`. They link to each other.
 
@@ -66,6 +68,8 @@ Samples of all files are in `templates/`. The templates are in English; when cre
 
 If there is no learner folder, the agent will offer setup on your first request.
 
+**Web page.** Double-click `English.app` (macOS) or `English.bat` (Windows) in the project folder. Lessons, practice, exercises and a chat with the tutor open in your browser. You need Python 3 and, for the chat, one of these agents, installed and signed in: Claude Code, Codex, Antigravity, Cursor / Grok or Gemini CLI. If you have several, choose one at the top of the chat.
+
 **Manually, without the agent:** create a folder `users/<name>/`, copy `templates/profile.md` into it and fill in the fields in place of the `<!-- … -->` comments. The agent will create the other files during the first session.
 
 ```bash
@@ -76,19 +80,19 @@ mkdir -p users/anna && cp templates/profile.md users/anna/
 
 | Agent | Instructions | Skills | First run |
 |---|---|---|---|
-| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/` | `/setup` |
-| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` (link) | `$setup` |
+| [Claude Code](https://claude.com/claude-code) | `CLAUDE.md` → `AGENTS.md`, `README.md` | `.claude/skills/` (link) | `/setup` |
+| [Codex](https://developers.openai.com/codex) | `AGENTS.md` | `.agents/skills/` | `$setup` |
 | [Cursor](https://cursor.com) | `AGENTS.md` | `.claude/skills/` and `.agents/skills/` | `/setup` in Agent chat |
 | [OpenCode](https://opencode.ai) | `AGENTS.md` | `.claude/skills/` and `.agents/skills/` | `@setup` |
-| [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`) | `AGENTS.md` and `GEMINI.md` | `.agents/skills/` (link) | `/setup` |
-| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/` (link) | no command |
+| [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`) | `AGENTS.md` and `GEMINI.md` | `.agents/skills/` | `/setup` |
+| [Gemini CLI](https://geminicli.com) | `GEMINI.md` → `AGENTS.md`, `README.md` | `.agents/skills/` | no command |
 
-Tested with Claude Code and Codex; the other agents are described from their documentation.
+Tested with Claude Code and Codex, and on the web page also with Antigravity and Cursor / Grok; the other agents are described from their documentation.
 
-In every agent you can simply write "Let's start" for the first run. `.agents/skills/` is a link to `.claude/skills/`, so the skill files are the same. If an agent does not discover the skills, it opens them via the paths in `AGENTS.md`.
+In every agent you can simply write "Let's start" for the first run. `.claude/skills/` is a link to `.agents/skills/`, so the skill files are the same. If an agent does not discover the skills, it opens them via the paths in `AGENTS.md`.
 
 - **Claude Code:** does not read `AGENTS.md` or `.agents/skills/` on its own, hence `CLAUDE.md`: it loads `AGENTS.md` and `README.md` via `@`. Skills are picked up from `.claude/skills/` automatically: the agent activates them by description, and each skill is also available as a slash command (`/setup`, `/english-tutor`).
-- **Cursor:** study in Agent chat — in other modes rules and skills are not guaranteed. Cursor sees each skill twice. If this causes problems (skills appear twice in the `/` list, the wrong one fires), delete the `.agents/skills` link: Codex, Gemini CLI and Antigravity CLI will find the skills via the paths in `AGENTS.md`. Do not delete `.claude/skills/`: it holds the actual skill files.
+- **Cursor:** study in Agent chat — in other modes rules and skills are not guaranteed. Cursor sees each skill twice. If this causes problems (skills appear twice in the `/` list, the wrong one fires), delete the `.claude/skills` link: Claude Code will find the skills via the paths in `AGENTS.md`. Do not delete `.agents/skills/`: it holds the actual skill files.
 - **Gemini CLI:** since 18 June 2026 replaced by Antigravity CLI for the free tier and Google AI Pro / Ultra subscriptions; still works with a paid API key or an enterprise license. Asks for permission before loading a skill.
 
 ## Personalisation
