@@ -6,7 +6,7 @@
   <key>CFBundleIdentifier</key><string>local.english-tutor</string>
   <key>CFBundleExecutable</key><string>English</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleShortVersionString</key><string>1.1</string>
   <key>LSUIElement</key><true/>
 </dict>
 </plist>

@@ -5,7 +5,7 @@ description: First-run setup of the English tutor project — creates the learne
 
 # Setup
 
-Create a personal folder for a new learner. Project structure and file formats are described in `README.md`.
+Create a personal folder for a new learner. Project structure and file formats are described in `PROJECT.md`.
 
 Rules:
 - Start with one or two sentences explaining what will happen: a few questions, then the agent creates the learner's folder.

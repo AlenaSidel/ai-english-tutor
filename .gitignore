@@ -4,3 +4,4 @@ users/
 prompts/*
 !prompts/en.md
 __pycache__/
+web/design/

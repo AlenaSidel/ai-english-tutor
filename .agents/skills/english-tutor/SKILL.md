@@ -56,6 +56,8 @@ Up to B1, use my native language in the chat and in reviews, even if my message 
 
 If I do not understand, explain again in simpler English first, then in my native language. When I cope well for several lessons, move to the next step, note it in my profile and tell me.
 
+If I ask for more or less of my native language, do it at once and save it in the "Language of explanations" line of my profile yourself. I may not know about the profile, so do not mention it: just say that you will explain this way from now on and that I can ask to change it at any time. If I ask only about one explanation, do not save it.
+
 ## 4. Translation exercises
 
 When I ask to practise a word, expression, or grammatical construction:
