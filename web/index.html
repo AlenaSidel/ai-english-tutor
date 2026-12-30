@@ -99,7 +99,7 @@ main { max-width: 880px; container-type: inline-size; margin: 0 auto; padding: 6
 .top small { display: block; margin-bottom: 4px; font-size: 14px; }
 .top h1 { max-width: 26em; margin: 0; font-size: clamp(19px, 2.8cqi, 25px); line-height: 1.25; overflow-wrap: anywhere; letter-spacing: -.01em; }
 .body { padding: 18px 24px 20px; } .body > :first-child { margin-top: 0; } .body > :last-child { margin-bottom: 0; }
-.body p, .body > ul { max-width: 66ch; }
+.body p, .par, .body > ul { max-width: 66ch; } .par { margin: 1em 0; }
 .move, .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; } .move { justify-content: space-between; }
 
 /* Theory */
@@ -118,15 +118,20 @@ details > summary { list-style: none; } summary::-webkit-details-marker { displa
 .note { background: var(--rule); }
 .wrong .phrase { font: 17px/1.4 var(--serif); }
 .wrong .ask { display: block; margin-top: 4px; color: var(--bad); } .wrong[open] .ask { display: none; }
-.wrong p { margin: 8px 0 0; }
+.wrong p, .wrong .par { margin: 8px 0 0; }
 del, .wrong[open] .phrase { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
 del { color: var(--bad); }
 ins { color: var(--good); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .words { display: grid; grid-template-columns: minmax(0, 66ch); }
 .word { border-bottom: 1px solid var(--line); } .word > summary { padding: 10px 0; font: 600 16px/1.3 var(--serif); }
-.word > summary::after { content: "+"; float: right; color: var(--link); } .word[open] > summary::after { content: "−"; }
+.word > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border: solid var(--link); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); } .word[open] > summary::after { transform: rotate(225deg); }
 .word div { padding-bottom: 14px; } .word p { margin: 0 0 8px; } .cell { margin-bottom: 10px; } .word small { display: block; color: var(--soft); }
-.note p { margin: 0; } .note .wrong { margin: 10px 0 0; padding: 0; background: none; }
+.note p, .note .par { margin: 0; } .note .wrong { margin: 10px 0 0; padding: 0; background: none; }
+.pic { overflow-x: auto; margin: 0 0 20px; } .pic img { display: block; max-width: max(100%, 620px); height: auto; }
+.scene { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.scene:first-child { padding-top: 0; } .scene .pic { margin: 0; } .scene .pic img { width: 100%; max-width: 300px; } .scene .word { border: 0; } .scene .word > summary { padding-top: 0; font-size: 19px; }
+.scene:has(.wide) { grid-template-columns: minmax(0, 1fr); } .scene .pic img.wide { max-width: max(100%, 620px); }
+@container (max-width: 640px) { .scene { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .table { overflow-x: auto; } table { border-collapse: collapse; font-size: 15px; }
 th, td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 code { font-family: ui-monospace, monospace; font-size: .9em; } pre { overflow-x: auto; }
@@ -227,7 +232,7 @@ const T = {
   ready: "Your profile is ready", readyText: "Now let's make your first lesson.", made: "Your first lesson is ready", madeText: "Read the theory, practise the phrases, then do the task.",
   start: "Get started", startText: "Let's start", newLesson: "New lesson", resume: "Continue the lesson", begin: "Start the lesson", last: "Latest lesson", resumeAt: n => `Continue from question ${n}`,
   due: "Time to revise", dueText: "Topics from your progress log: your mistakes and things you learned before. Choose one and the tutor will practise it with you.", dueGo: "Practise with the tutor", dueInfo: (date, score) => `Checked ${date}, correct ${score}`, reviseText: t => `Let's revise the topic "${t}".`,
-  slow: "Read more slowly", fixed: "Your answer, corrected", natural: "More natural", edit: "Change the answer", good: "Correct", bad: "Needs work",
+  slow: "Read more slowly", native: name => `More ${name} in explanations`, nativeNote: more => `the learner has just set: ${more ? "more native language" : "native language by level"} in explanations; `, fixed: "Your answer, corrected", natural: "More natural", edit: "Change the answer", good: "Correct", bad: "Needs work",
   first: "Create my first lesson", firstText: "Create my first lesson with an exercise for my goals.",
   ideas: ["Prepare a new lesson with an exercise for my goals.", "Let's revise the topics I make mistakes in."], ideaHere: "Explain this topic more simply, with other examples.",
   checkAll: "Check my answers", checkText: n => `Check my answers in the task "${n}".`, checking: "Checking your answers. They can't be changed until it's done.",
@@ -244,7 +249,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const letters = s => [...s].filter(c => /\p{L}/u.test(c));
 const latin = s => { const l = letters(s); return l.length > 1 && l.every(c => /\p{Script=Latin}/u.test(c)); };
 const foreign = s => letters(s).some(c => !/\p{Script=Latin}/u.test(c));
-const plain = md => md.replace(/~~.*?~~/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+const plain = md => splitTranslation(md).en.replace(/~~.*?~~/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
   .replace(/[*`]/g, "").replace(/\s\/[^/\s]+\//g, "").trim();
 
 const stored = key => { try { return localStorage.getItem("english:" + key) || ""; } catch { return ""; } };
@@ -270,7 +275,20 @@ function say(text) {
 const slowBox = () => canSpeak ? `<label class="slow"><input type="checkbox" id="slow"${stored("slow") ? " checked" : ""}>${T.slow}</label>` : "";
 
 /* ---------- Markdown: the subset used in lessons, made interactive ---------- */
-function inline(md) {
+// "Text // translation" -> { en: "Text", tr: "translation" }. The only place that knows the translation mark.
+function splitTranslation(line) {
+  const noCode = line.replace(/`[^`]*`/g, c => "_".repeat(c.length));   // "//" inside `code` is not the mark
+  const mark = noCode.match(/(^|\s+)\/\/\s+/);
+  return mark ? { en: line.slice(0, mark.index), tr: line.slice(mark.index + mark[0].length) } : { en: line, tr: "" };
+}
+const hiddenTranslation = tr => tr ? `<details class="tr"><summary>${T.translation}</summary>${format(tr)}</details>` : "";
+// Draws any text of the page: formatting, with the translation hidden until the learner asks.
+const inline = md => md.split("\n").map(line => {
+  const { en, tr } = splitTranslation(line);
+  return format(en) + hiddenTranslation(tr);
+}).join("\n");
+const par = html => html.includes("<details") ? `<div class="par">${html.replace(/<br>(?=<details)|(?<=<\/details>)<br>/g, "")}</div>` : `<p>${html}</p>`;
+function format(md) {
   const code = [];
   return esc(md)
     .replace(/`([^`]+)`/g, (_, c) => `\u0001${code.push(c) - 1}\u0001`)
@@ -283,14 +301,13 @@ function inline(md) {
     .replace(/~~(.+?)~~/g, "<del>$1</del>")
     .replace(/\u0001(\d+)\u0001/g, (_, n) => `<code>${code[n]}</code>`);
 }
-// A translation follows " — " on the same line or starts the next line with "— ".
-// Older lessons have no dash: there it is recognised by a non-Latin script.
+// Older lessons have no sign: there it is recognised by a non-Latin script.
 function examples(lines) {
   const out = [];
   for (const line of lines) {
-    const cut = line.indexOf(" — "), last = out.at(-1);
-    if (/^—\s/.test(line) && last) last.tr = line.replace(/^—\s+/, "");
-    else if (cut > 0) out.push({ en: line.slice(0, cut), tr: line.slice(cut + 3) });
+    const { en, tr } = splitTranslation(line), last = out.at(-1);
+    if (tr && !en && last) last.tr = tr;
+    else if (tr) out.push({ en, tr });
     else if (foreign(line) && !latin(line.split(" (")[0]) && last && !last.tr) last.tr = line;
     else out.push({ en: line });
   }
@@ -300,10 +317,11 @@ const cellsOf = row => row.trim().replace(/^\||\|$/g, "").split("|").map(c => c.
 // Cards only for tables of phrases, by the first heading. Comparisons and other tables stay open.
 const isWordTable = rows => rows.length > 1 && /^(phrase|form|word|pattern)s?$/i.test(plain(rows[0][0]));
 const WORD_ITEM = /^\*\*([^*]+)\*\* — (.+)$/;
+const IMAGE = /^!\[([^\]]*)\]\((?:[^)\s]*\/)?([^)\s\/]+)\)\s*$/;   // a line of its own; the file is in the learner's images/
 const WRONG = /^~~(.+?)~~\s*(?:→|—)?\s*(.*)$/;
 const wrong = l => { const m = l.match(WRONG); return m && m[2].length > 1
-  ? `<details class="wrong"><summary><span class="phrase">${inline(m[1])}</span><span class="ask">${T.ask}</span></summary><p>${inline(m[2])}</p></details>` : null; };
-const word = (term, body) => `<details class="word"><summary>${inline(term.replace(/\*/g, ""))}</summary><div>${sayButton(term)}${body}</div></details>`;
+  ? `<details class="wrong"><summary><span class="phrase">${inline(m[1])}</span><span class="ask">${T.ask}</span></summary>${par(inline(m[2]))}</details>` : null; };
+const word = (term, body) => `<details class="word"><summary>${format(splitTranslation(term).en.replace(/\*/g, ""))}</summary><div>${sayButton(term)}${body}</div></details>`;
 
 function blocks(md) {   // split into typed blocks, shared by the page and the practice
   const lines = md.split("\n"), out = [];
@@ -313,6 +331,7 @@ function blocks(md) {   // split into typed blocks, shared by the page and the p
   while (i < lines.length) {
     const line = lines[i], h = line.match(/^(#{1,6})\s+(.*)/);
     if (!line.trim()) i++;
+    else if (IMAGE.test(line)) { const [, alt, file] = line.match(IMAGE); out.push({ t: "img", alt, file }); i++; }
     else if (/^\s*```/.test(line)) {
       const code = []; i++;
       while (i < lines.length && !/^\s*```/.test(lines[i])) code.push(lines[i++]);
@@ -332,22 +351,22 @@ function blocks(md) {   // split into typed blocks, shared by the page and the p
   }
   return out;
 }
-// In a table cell the translation follows " — "; it stays hidden, as under the examples.
-const splitCell = c => { const i = c.indexOf(" — "); return i > 0 ? { en: c.slice(0, i), tr: c.slice(i + 3) } : { en: c, tr: "" }; };
-const cell = c => { const { en, tr } = splitCell(c); return `${inline(en)}${sayButton(en)}${tr ? `<details class="tr"><summary>${T.translation}</summary>${inline(tr)}</details>` : ""}`; };
+const cell = c => { const { en, tr } = splitTranslation(c); return format(en) + sayButton(en) + hiddenTranslation(tr); };
 const render = {
   code: b => `<pre><code>${esc(b.text)}</code></pre>`,
+  img: b => route ? `<div class="pic"><img src="/api/image?learner=${encodeURIComponent(route.learner)}&name=${encodeURIComponent(b.file)}" alt="${esc(b.alt)}" onload="this.classList.toggle('wide', this.naturalWidth > 500)"></div>` : "",
   h: b => { const n = Math.min(Math.max(b.level, 2), 3); return `<h${n}>${inline(b.text)}</h${n}>`; },
   quote: b => `<div class="ex">${b.items.map(e => `<div class="line">${sayButton(e.en.replace(/\s\([^)]*\)$/, ""))}<div><div class="en">${inline(e.en)}</div>` +
-    (e.tr ? `<details class="tr"><summary>${T.translation}</summary>${inline(e.tr)}</details>` : "") + "</div></div>").join("")}</div>`,
+    hiddenTranslation(e.tr) + "</div></div>").join("")}</div>`,
   table: b => isWordTable(b.rows)
     ? `<div class="words">${b.rows.slice(1).map(r => word(r[0], r.slice(1).map((c, n) =>
         `<div class="cell"><small>${inline(b.rows[0][n + 1] || "")}</small>${cell(c)}</div>`).join(""))).join("")}</div>`
     : `<div class="table"><table>${b.rows.map((r, n) => `<tr>${r.map(c => n ? `<td>${cell(c)}</td>` : `<th>${inline(c)}</th>`).join("")}</tr>`).join("")}</table></div>`,
-  list: b => {
+  list: ({ items, ...rest }) => {
+    const b = { ...rest, items: items.map(l => l.replace(/^⚠️\s*(?=~~)/, "")) };
     const words = b.items.map(l => l.match(WORD_ITEM));
     if (words.every(m => m && latin(m[1]))) return `<div class="words">${words.map(m => word(m[1], `<div class="cell">${cell(m[2])}</div>`)).join("")}</div>`;
-    if (b.items.some(wrong)) return b.items.map(l => wrong(l) || `<p>${inline(l)}</p>`).join("");
+    if (b.items.some(wrong)) return b.items.map(l => wrong(l) || par(inline(l))).join("");
     const tag = b.ordered ? "ol" : "ul";
     return `<${tag}${b.ordered ? ` start="${b.start}"` : ""}>${b.items.map(l => `<li>${inline(l)}</li>`).join("")}</${tag}>`;
   },
@@ -355,14 +374,19 @@ const render = {
     const warn = b.lines[0].startsWith("⚠️"), lines = b.lines.map(l => l.replace(/^⚠️\s*/, ""));
     if (warn && lines.length === 1 && lines[0].endsWith(":")) return `<h3>${inline(lines[0].slice(0, -1))}</h3>`;
     if (warn && lines.length === 1 && wrong(lines[0])) return wrong(lines[0]);
-    if (warn) return `<div class="note">${lines.map(l => wrong(l) || `<p>${inline(l)}</p>`).join("")}</div>`;
-    return `<p>${lines.map(l => {
+    if (warn) return `<div class="note">${lines.map(l => wrong(l) || par(inline(l))).join("")}</div>`;
+    return par(lines.map(l => {
       const m = l.match(/^\*\*(?:Corrected|Natural English):\*\*\s*(.+)/) || l.match(/^\*\*([^*]+)\*\* \//);
       return inline(l) + (m ? sayButton(m[1]) : "");
-    }).join("<br>")}</p>`;
+    }).join("<br>"));
   },
 };
-const markdown = md => blocks(md).map(b => render[b.t](b)).join("");
+// A picture right before a table of phrases explains that phrase: they stand side by side, with the card open.
+const markdown = md => blocks(md).map((b, i, all) => {
+  const scene = (x, y) => x?.t === "img" && y?.t === "table" && isWordTable(y.rows);
+  if (scene(b, all[i + 1])) return `<div class="scene">${render.img(b)}`;
+  return scene(all[i - 1], b) ? render.table(b).replaceAll('<details class="word">', '<details class="word" open>') + "</div>" : render[b.t](b);
+}).join("");
 
 // A step is a "##" section, or each "###" inside it. The link to the exercises is a button here.
 function stepsOf(md) {
@@ -414,13 +438,13 @@ function phrasesOf(md) {
       const column = re => b.rows[0].findIndex(h => re.test(plain(h)));
       const about = Math.max(column(/^(meaning|when)/i), 0) || 1, native = column(/^translation/i);
       b.rows.slice(1).forEach(r => {
-        const prompt = splitCell(r[about] || "");
-        if (r[0] && prompt.en) add({ kind: "meaning", en: plain(splitCell(r[0]).en), prompt: plain(prompt.en), hint: plain(prompt.tr || r[native] || "") });
-        r.forEach((c, i) => { const s = splitCell(c); if (i && i !== about && i !== native) sentence(s.en.replace(/^\*([^*].*)\*$/, "$1"), s.tr); });
+        const prompt = splitTranslation(r[about] || "");
+        if (r[0] && prompt.en) add({ kind: "meaning", en: plain(splitTranslation(r[0]).en), prompt: plain(prompt.en), hint: plain(prompt.tr || r[native] || "") });
+        r.forEach((c, i) => { const s = splitTranslation(c); if (i && i !== about && i !== native) sentence(s.en.replace(/^\*([^*].*)\*$/, "$1"), s.tr); });
       });
     }
-    if (b.t === "table" && !isWordTable(b.rows)) b.rows.slice(1).forEach(r => r.slice(1).filter(c => c.includes("**")).map(splitCell).forEach(c => sentence(c.en, c.tr)));
-    if (b.t === "list") { const w = b.items.map(l => l.match(WORD_ITEM)); if (w.every(Boolean)) w.forEach(m => add({ kind: "meaning", en: plain(m[1]), prompt: plain(splitCell(m[2]).en.split(": *")[0]), hint: plain(splitCell(m[2]).tr) })); }
+    if (b.t === "table" && !isWordTable(b.rows)) b.rows.slice(1).forEach(r => r.slice(1).filter(c => c.includes("**")).map(splitTranslation).forEach(c => sentence(c.en, c.tr)));
+    if (b.t === "list") { const w = b.items.map(l => l.match(WORD_ITEM)); if (w.every(Boolean)) w.forEach(m => add({ kind: "meaning", en: plain(m[1]), prompt: plain(splitTranslation(m[2]).en.split(": *")[0]), hint: plain(splitTranslation(m[2]).tr) })); }
   }
   return out;
 }
@@ -483,10 +507,11 @@ const backBtn = () => `<button class="btn" type="button" data-go="${pos - 1}"${p
 const nextBtn = (text = T.next) => `<button class="btn main" type="button" data-go="${pos + 1}">${text}</button>`;
 
 /* ---------- Home ---------- */
-const CLOCK = `<svg viewBox="0 0 480 480" aria-hidden="true"><circle cx="252" cy="254" r="216" fill="#083a40"/><circle cx="240" cy="240" r="216" fill="#ffd76a"/><circle cx="240" cy="240" r="190" fill="#fff"/><path d="M240 240V50A190 190 0 0 1 430 240Z" fill="#e8447a"/>
-  <circle cx="240" cy="240" r="172" fill="none" stroke="#14292c" stroke-width="20" pathLength="12" stroke-dasharray=".07 .93" stroke-dashoffset=".035" transform="rotate(-90 240 240)"/>
-  <path d="M240 262V84" stroke="#14292c" stroke-width="12" stroke-linecap="round"/><path d="M218 240H346" stroke="#14292c" stroke-width="18" stroke-linecap="round"/><circle cx="240" cy="240" r="19" fill="#14292c"/><circle cx="240" cy="240" r="6" fill="#ffd76a"/></svg>`;
-const hero = (html, picture = CLOCK) => { $("hero").innerHTML = `<div class="hero"><div>${html}</div>${picture}</div>`; };
+const BOOK = `<svg viewBox="0 0 480 400" aria-hidden="true"><rect x="36" y="76" width="432" height="300" rx="26" fill="#083a40"/><rect x="24" y="62" width="432" height="300" rx="26" fill="#ffd76a"/>
+  <path d="M240 72Q150 26 48 52V326Q150 300 240 342Z" fill="#fff"/><path d="M240 72Q330 26 432 52V326Q330 300 240 342Z" fill="#e6f0ee"/><path d="M240 72V342" stroke="#14292c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M352 38V146L374 124L396 148V44Q374 38 352 38Z" fill="#e8447a"/><text x="142" y="226" font-family="Literata, Georgia, serif" font-size="124" font-weight="700" fill="#14292c" text-anchor="middle">Aa</text>
+  <path d="M282 196Q340 176 396 184M282 238Q340 218 396 226M282 280Q320 266 356 266" fill="none" stroke="#14292c" stroke-width="12" stroke-linecap="round"/></svg>`;
+const hero = (html, picture = BOOK) => { $("hero").innerHTML = `<div class="hero"><div>${html}</div>${picture}</div>`; };
 const nameOf = f => { const cut = f.title.indexOf(": "); return cut > 0 ? [f.title.slice(0, cut), f.title[cut + 2].toUpperCase() + f.title.slice(cut + 3)] : [f.title, ""]; };
 const count = f => `${f.checked ? T.checked : T.answered}: ${f.done} ${T.of} ${f.total}`;
 function drawResume(data) {   // the last opened lesson if it is unfinished, else the newest unfinished one
@@ -521,7 +546,7 @@ function showIndex(data) {
   }
   drawResume(data);
   main.innerHTML = data.map(l => `<div class="cols">${l.due?.length ? `<section><h2>${T.due}</h2><p class="about">${T.dueText}</p>${l.due.map(due).join("")}</section>` : ""}` +
-    `<section><h2>${data.length > 1 ? esc(l.learner) : T.home}</h2>${l.files.map(f => row(l, f)).join("")}<div class="acts"><button class="btn" type="button" data-chat>${T.newLesson}</button></div></section></div>`).join("");
+    `<section><h2>${data.length > 1 ? esc(l.learner) : T.home}</h2>${l.files.map(f => row(l, f)).join("")}<div class="acts"><button class="btn" type="button" data-chat>${T.newLesson}</button></div>${l.native ? `<label class="slow"><input type="checkbox" data-native="${esc(l.learner)}"${l.native.more ? " checked" : ""}>${esc(T.native(l.native.name))}</label>` : ""}</section></div>`).join("");
 }
 
 /* ---------- Theory ---------- */
@@ -760,14 +785,22 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight" && pos < lesson.steps.length - 1) go(pos + 1);
   if (e.key === "ArrowLeft" && pos > 0) go(pos - 1);
 });
-addEventListener("change", e => { if (e.target.id === "slow") store("slow", e.target.checked ? "1" : ""); });
+addEventListener("change", async e => {
+  const el = e.target;
+  if (el.id === "slow") store("slow", el.checked ? "1" : "");
+  if (!el.dataset.native) return;
+  el.disabled = true;   // kept in the profile, so every agent knows it
+  try { await post("/api/native", { learner: el.dataset.native, more: el.checked }); nativeNow = el.checked; setStatus(); }
+  catch { el.checked = !el.checked; setStatus(T.offline, true); }
+  el.disabled = false;
+});
 addEventListener("beforeunload", e => {
   if (!answers.some(a => a.dirty())) return;
   answers.forEach(a => a.save());
   e.preventDefault();
 });
 /* ---------- Chat with the tutor ---------- */
-let chat = { agents: [], known: [], agent: "", running: false, messages: [], checking: "" }, polling = false, setUp = false;
+let chat = { agents: [], known: [], agent: "", running: false, messages: [], checking: "" }, polling = false, setUp = false, nativeNow = null;   // nativeNow: tells an open chat about the change
 Object.entries({ open: "tutor", chatname: "tutor", close: "close", reset: "reset", send: "send" }).forEach(([id, key]) => { $(id).textContent = T[key]; });
 $("agent").setAttribute("aria-label", T.agent);
 $("agent").onchange = e => { store("agent", e.target.value); drawChat(true); };
@@ -786,7 +819,7 @@ async function post(url, data) {
   return r.json();
 }
 function pageNote() {
-  const button = `check button: "${T.checkAll}"`;
+  const button = `${nativeNow === null ? "" : T.nativeNote(nativeNow)}check button: "${T.checkAll}"`;
   if (!route) return button;
   const part = route.mode === "task" ? answers[pos] && `, question: ${answers[pos].b.task}` : !route.mode && lesson?.steps[pos] && `, step: ${lesson.steps[pos].title}`;
   return `learner folder users/${route.learner}, open ${route.mode === "task" ? "exercises" : "lessons"}/${route.name}${part || ""}; ${button}`;

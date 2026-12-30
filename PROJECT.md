@@ -17,6 +17,7 @@ For AI agents and anyone who wants to look inside. How to start studying is in [
 │   └── setup/SKILL.md                # first run: creating the learner's folder
 ├── .claude/skills                    # link to .agents/skills (for Claude Code)
 ├── templates/                        # blank templates for personal files, lessons and exercises
+│   └── pictures/                     # sample diagrams and pictures: style and ready parts
 ├── prompts/
 │   ├── en.md                         # requests that work well with the tutor
 │   └── <code>.md                     # the same in the learner's language, created by setup (not tracked by git)
@@ -29,6 +30,7 @@ For AI agents and anyone who wants to look inside. How to start studying is in [
         ├── english-progress.md       # progress log: mistakes, topics, revision
         ├── useful-phrases.md         # useful phrases picked up along the way
         ├── lessons/                  # theory built from the profile, one file per lesson
+        ├── images/                   # diagrams and pictures for the lessons (SVG)
         └── exercises/                # exercises for the lessons, answers and reviews
 ```
 
@@ -38,8 +40,8 @@ Samples of all files are in `templates/`. The templates are in English; the labe
 
 **Lessons and exercises.** A lesson file and its exercise file share the same name: `YYYY-MM-DD-<topic>.md`, for example `users/<name>/lessons/2026-11-18-interview-templates.md` and `users/<name>/exercises/2026-11-18-interview-templates.md`. They link to each other.
 
-- Lesson (`templates/lesson.md`) — theory: explanation, patterns, examples, typical mistakes. Lessons are built from your profile, with examples from your profession and experience.
-- Exercises (`templates/exercise.md`) — tasks with a link to the lesson. Each item is followed by a `→` line for your answer. At the end there is a review section (its heading is set in the profile), filled in after checking.
+- Lesson (`templates/lesson.md`) — theory: explanation, patterns, examples. Lessons are built from your profile, with examples from your profession and experience.
+- Exercises (`templates/exercise.md`) — tasks with a link to the lesson, including typical mistakes to find and correct. Each item is followed by a `→` line for your answer. At the end there is a review section (its heading is set in the profile), filled in after checking.
 - Revision without new theory — only an exercise file with the topic `revision`.
 
 **`english-progress.md`** — sections: current priorities, vocabulary and phrases, grammar, recurring errors, what to revise, what you already get right. It also links to lessons and exercises.

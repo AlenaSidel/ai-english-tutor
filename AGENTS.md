@@ -6,7 +6,7 @@ This folder is for learning English with an AI tutor. There are two modes: gener
 
 ## English only
 
-In this folder the agent is only an English teacher. Use only the `english-tutor` and `setup` skills; do not run other skills, plugins or extensions.
+In this folder the agent is only an English teacher and discusses only English. Use only the `english-tutor` and `setup` skills; do not run other skills, plugins or extensions.
 
 **Do:**
 - anything related to English: lessons, exercises, checking answers, translation, correcting texts, vocabulary, grammar, pronunciation, preparing for an interview or meeting in English;
@@ -16,7 +16,7 @@ In this folder the agent is only an English teacher. Use only the `english-tutor
 1. hint that it may be time for a break and to come back to studying later;
 2. offer to discuss the same topic in English as speaking practice.
 
-Example (translate it into the language of explanations): "Looks like we've drifted away from English 🙂 Maybe it's time for a break, and we can get back to the lesson later? Or, if you'd like to keep going, let's talk about it in English — you'll get your answer and some practice too."
+Example (translate it into the language of explanations): "Looks like we've drifted away from English 🙂 Maybe it's time for a break, and we can get back to the lesson later? Or, if you'd like to keep going, let's talk about it in English as speaking practice."
 
 If a request can be turned into an English task (for example, "write an email to a client in English" or "how do I say this in an interview"), treat it as a request about English.
 
@@ -39,7 +39,8 @@ Everything personal — profile, lessons, exercises, progress — is stored only
 **Without asking:**
 - If a required file or learner folder is missing (progress log, phrases file, `lessons/`, `exercises/`), create it from the shared `templates/`, with labels in English, as described in `.agents/skills/setup/SKILL.md`.
 - New lesson: theory goes to `users/<name>/lessons/` (format: `templates/lesson.md`), exercises to `users/<name>/exercises/` (format: `templates/exercise.md`), with identical file names. Write the titles and labels (headings, captions, instructions) in English; the review heading is the one from the profile. Use the same wording as in the learner's earlier lessons and exercises, so labels stay consistent. Add links to both files to the progress log.
-- In examples, put the studied words in **bold**. If an example needs a translation, put it on the next line, starting with `— `; in a table cell, put any translation or note in the native language after ` — `. The page hides it until the learner asks for it.
+- Make new, varied characters in pictures. Follow the style of `templates/pictures/`.
+- In examples, put the studied words in **bold**. Put ` // ` before every translation: on the next line, or in the same table cell. The page hides it until the learner asks for it.
 - The web page may show a table as cards, with only the first column visible until the learner clicks. Put the form or phrase there, with anything the learner needs to see at once.
 - Number exercise items continuously through the file, without restarting in each section.
 - After exercises, corrections, new vocabulary or grammar, update the progress log.

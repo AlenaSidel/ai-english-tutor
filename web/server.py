@@ -2,7 +2,8 @@
 """Local web page for the exercises. Run: python3 web/server.py
 
 The Markdown files in users/<name>/ stay the only source of truth: the page
-reads them and changes nothing but the text after the answer arrows.
+reads them and changes only the text after the answer arrows and the words
+"more native language" in the profile.
 The chat with the tutor is in agent.py. Listens on this computer only.
 Needs no packages.
 """
@@ -27,6 +28,10 @@ ARROW = re.compile(r"^(\s*→)(.*)$")
 NUMBERED = re.compile(r"^\s*(\d+)[.)]\s+(.*)$")
 H2 = re.compile(r"^##\s+\S")
 LOCK = threading.Lock()
+NATIVE = re.compile(r"^[-*]\s*Native language:\s*(\w[\w ]*)", re.M | re.I)
+EXPLAIN = re.compile(r"^([-*]\s*Language of explanations:)([^\r\n]*)", re.M | re.I)
+MORE = re.compile(r"[;,]?\s*more native language", re.I)
+IMAGES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
 FONTS = {p.name: p for p in (WEB / "fonts").glob("*.woff2")}
 
 
@@ -171,6 +176,24 @@ def due_topics(log, today):
     return result
 
 
+def native_of(profile):
+    """The native language and whether the learner wants more of it."""
+    name, line = NATIVE.search(profile), EXPLAIN.search(profile)
+    if not name or not line:
+        return None
+    return {"name": name.group(1).strip(), "more": bool(MORE.search(line.group(2)))}
+
+
+def set_native(profile, more):
+    """Return the profile with "more native language" added or removed."""
+    def change(match):
+        rest = MORE.sub("", match.group(2)).rstrip()
+        if more:
+            rest = rest.removesuffix(".") + ("; " if rest.strip() else " ") + "more native language."
+        return match.group(1) + rest
+    return EXPLAIN.sub(change, profile, count=1)
+
+
 class Store:
     def __init__(self, users):
         self.users = users
@@ -190,6 +213,12 @@ class Store:
         if learner not in self.learners():
             return None
         return self.files(learner, kind).get(name)
+
+    def image(self, learner, name):
+        folder = self.users / learner / "images"
+        if learner not in self.learners() or not folder.is_dir():
+            return None
+        return next((p for p in folder.iterdir() if p.name == name and p.suffix in IMAGES), None)
 
     def profile(self, learner):
         path = self.users / learner / "profile.md"
@@ -215,7 +244,8 @@ class Store:
                 rows.append(row)
             log = self.users / learner / "english-progress.md"
             due = due_topics(read(log), date.today().isoformat()) if log.is_file() else []
-            result.append({"learner": learner, "files": rows, "due": due})
+            result.append({"learner": learner, "files": rows, "due": due,
+                           "native": native_of(profile)})
         return result
 
     def page(self, learner, name):
@@ -238,6 +268,17 @@ class Store:
             if after != before:
                 write(path, after)
 
+    def set_native(self, learner, more):
+        if learner not in self.learners():
+            raise FileNotFoundError(learner)
+        with LOCK:
+            before = self.profile(learner)
+            if not native_of(before):
+                raise FileNotFoundError("profile.md")
+            after = set_native(before, more)
+            if after != before:
+                write(self.users / learner / "profile.md", after)
+
 
 def make_handler(store, chat):
     class Handler(BaseHTTPRequestHandler):
@@ -245,7 +286,7 @@ def make_handler(store, chat):
             data = body if isinstance(body, bytes) else json.dumps(
                 body, ensure_ascii=False).encode()
             self.send_response(status)
-            self.send_header("Content-Type", kind if kind.startswith("font/") else kind + "; charset=utf-8")
+            self.send_header("Content-Type", kind if kind.startswith(("font/", "image/")) else kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
@@ -270,6 +311,10 @@ def make_handler(store, chat):
                 font = FONTS.get(url.path[len("/fonts/"):])   # only names from the folder
                 return self.reply(200, font.read_bytes(), "font/woff2") if font else \
                     self.reply(404, {"error": "not found"})
+            if url.path == "/api/image":
+                image = store.image(query.get("learner", ""), query.get("name", ""))
+                return self.reply(200, image.read_bytes(), IMAGES[image.suffix]) if image else \
+                    self.reply(404, {"error": "not found"})
             if url.path == "/api/index":
                 return self.reply(200, store.index())
             if url.path == "/api/chat":
@@ -282,7 +327,7 @@ def make_handler(store, chat):
         def do_POST(self):
             if not self.allowed():
                 return self.reply(403, {"error": "forbidden"})
-            if self.path not in ("/api/answer", "/api/chat", "/api/chat/stop", "/api/chat/reset"):
+            if self.path not in ("/api/answer", "/api/native", "/api/chat", "/api/chat/stop", "/api/chat/reset"):
                 return self.reply(404, {"error": "not found"})
             try:
                 size = int(self.headers.get("Content-Length", 0))
@@ -291,12 +336,19 @@ def make_handler(store, chat):
                 data = json.loads(self.rfile.read(size))
                 if self.path.startswith("/api/chat"):
                     return self.chat(data)
+                if self.path == "/api/native":
+                    if not isinstance(data["learner"], str) or type(data["more"]) is not bool:
+                        raise ValueError
+                    store.set_native(data["learner"], data["more"])
+                    return self.reply(200, {"ok": True})
                 args = [data[k] for k in ("learner", "name", "id", "task", "old", "new")]
                 if type(args[2]) is not int or not all(
                         isinstance(a, str) for a in args[:2] + args[3:]):
                     raise ValueError
             except (ValueError, KeyError, TypeError, AttributeError):
                 return self.reply(400, {"error": "bad request"})
+            except FileNotFoundError:
+                return self.reply(404, {"error": "not found"})
             try:
                 store.save(*args)
             except Conflict:
