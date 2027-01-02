@@ -67,6 +67,9 @@
 | [British Council: Writing](https://learnenglish.britishcouncil.org/free-resources/writing) | A1–C1 | Model texts and writing tasks |
 | [Trinity ISE](https://www.trinitycollege.com/qualifications/english-language/ISE) | A2–C1 | Exam tasks and sample papers: [Foundation](https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-paper/ISE-A2) (A2), [ISE I](https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-paper/ISE-B1) (B1), ISE II (B2), ISE III (C1) |
 | [Write & Improve](https://writeandimprove.com/free) | All levels | Free automatic feedback on writing |
+| [Arno: ISE Foundation writing](https://goarno.io/blog/extended-writing-practice-questions-with-answers-trinity-ise-foundation/) | A2 | 20 tasks with sample answers, mostly emails to friends. Not an official Trinity site |
+| [Cambridge: What you did last Saturday](https://www.cambridgeenglish.org/learning-english/activities-for-learners/a1w003-what-you-did-last-saturday/?skill=writing) | A1–A2 | Short exercise on linking words |
+| [Trinity: writing genres](https://www.trinitycollege.com/resource?id=6318) | A2–C1 | Official guide, 4 pages: how to write letters, emails and articles |
 
 ## Speaking
 
@@ -96,4 +99,5 @@
 | [BBC Learning English for Work](https://podcasts.apple.com/podcast/id1726947236) | B1+ | Podcast about English at work |
 | [British Council: Podcasts for professionals](https://learnenglish.britishcouncil.org/business/podcasts-professionals) | B2 | Presentations and business topics |
 | [National Careers Service](https://nationalcareers.service.gov.uk/careers-advice/interview-advice) | B2 | Interview advice in the UK |
+| [TalkDrill: Tell me about yourself](https://www.talkdrill.com/games/topic-generator/interview/tell-me-about-yourself/) | B1–C1 | Short sample answers at different levels. Indian site, some words differ from British English |
 | [HBR IdeaCast](https://hbr.org/2018/01/podcast-ideacast) | B2+ | Leadership podcast |
