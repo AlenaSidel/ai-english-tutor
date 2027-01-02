@@ -8,7 +8,18 @@
 | [British Council: Listening](https://learnenglish.britishcouncil.org/free-resources/listening) | A1–C1 | Recordings with exercises |
 | [Simple English Listening](https://www.buzzsprout.com/854467/episodes) | B1–B2 | Stories about people, slow British English |
 | [BBC Office English](https://www.bbc.co.uk/learningenglish/english/features/office-english) | B1+ | English at work |
+| [BBC English at Work](https://www.bbc.co.uk/learningenglish/english/features/english-at-work) | B1 | Series about an office, starts with a job interview |
+| [BBC 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) | B1–B2 | Short conversations on different topics |
+| [BBC The English We Speak](https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak) | B1–B2 | One everyday expression in a few minutes |
+| [BBC Dramas](https://www.bbc.co.uk/learningenglish/english/features/drama) | B1–B2 | Stories with actors |
+| [BBC Pronunciation](https://www.bbc.co.uk/learningenglish/english/features/pronunciation) | A2–B1+ | Sounds and how words join in fast speech |
+| [BBC Lower intermediate course](https://www.bbc.co.uk/learningenglish/english/course/lower-intermediate) | A2–B1 | Full course: grammar, vocabulary, listening |
+| [BBC: all podcasts](https://www.bbc.co.uk/learningenglish/english/podcasts) | All levels | Everything in one place |
 | Peppa Pig | A2 | Cartoon, short episodes |
+| [British Council: Podcasts](https://learnenglish.britishcouncil.org/general-english/audio-series/podcasts) | A2–B1 | Podcasts with text and exercises. Start with series 3 or 4 |
+| [ELLLO](https://www.elllo.org/) | A2–B2 | Short conversations, different accents |
+| [Luke's English Podcast](https://teacherluke.co.uk/) | B2 | Natural British English |
+| [Desert Island Discs](https://www.bbc.co.uk/programmes/b006qnmr) | B2+ | Famous people talk about their lives and music |
 
 ## Reading
 
@@ -17,6 +28,9 @@
 | Graded readers with audio | Level 0 and up | Simple books: level 0 takes about 10 minutes each, level 1 about 30 minutes |
 | [British Council: Reading](https://learnenglish.britishcouncil.org/free-resources/reading) | A1–C1 | Short texts with exercises |
 | Linguapress: [elementary](https://linguapress.com/elementary/), [intermediate](https://linguapress.com/intermediate/) | A2–B1+ | Short texts, some with audio |
+| [News in Levels](https://www.newsinlevels.com/) | A2–B1 | One news story at three levels |
+| [Breaking News English](https://breakingnewsenglish.com/) | A2–B2 | News with audio and exercises |
+| [Simple English Wikipedia](https://simple.wikipedia.org/) | A2–B1 | Articles in simple English on any topic |
 
 ## Poems
 
@@ -65,3 +79,21 @@
 | Material | Level | About |
 |---|---|---|
 | English Grammar in Use, Murphy | B1–B2 | Explanations and exercises |
+| [British Council: Grammar](https://learnenglish.britishcouncil.org/free-resources/grammar) | A1–B2 | Explanations with exercises |
+
+## Vocabulary
+
+| Material | Level | About |
+|---|---|---|
+| [Oxford 3000](https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000) | A1–B2 | The most useful words, to see what is missing |
+| [YouGlish](https://youglish.com/) | All levels | How a word sounds in real videos, with a British option |
+| [Anki](https://apps.ankiweb.net/) | All levels | Flashcards for your own phrases |
+
+## Work
+
+| Material | Level | About |
+|---|---|---|
+| [BBC Learning English for Work](https://podcasts.apple.com/podcast/id1726947236) | B1+ | Podcast about English at work |
+| [British Council: Podcasts for professionals](https://learnenglish.britishcouncil.org/business/podcasts-professionals) | B2 | Presentations and business topics |
+| [National Careers Service](https://nationalcareers.service.gov.uk/careers-advice/interview-advice) | B2 | Interview advice in the UK |
+| [HBR IdeaCast](https://hbr.org/2018/01/podcast-ideacast) | B2+ | Leadership podcast |
