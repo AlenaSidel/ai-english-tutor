@@ -29,6 +29,7 @@ For AI agents and anyone who wants to look inside. How to start studying is in [
         ├── profile.md                # profile: language, level, goals, profession
         ├── english-progress.md       # progress log: mistakes, topics, revision
         ├── useful-phrases.md         # useful phrases picked up along the way
+        ├── materials/                # materials.md (books, sites, podcasts), poems and other study files
         ├── lessons/                  # theory built from the profile, one file per lesson
         ├── images/                   # diagrams and pictures for the lessons (SVG)
         └── exercises/                # exercises for the lessons, answers and reviews
@@ -47,6 +48,8 @@ Samples of all files are in `templates/`. The templates are in English; the labe
 **`english-progress.md`** — sections: current priorities, vocabulary and phrases, grammar, recurring errors, what to revise, what you already get right. It also links to lessons and exercises.
 
 **`useful-phrases.md`** — tables by topic: phrase, translation, when to use it.
+
+**`materials/materials.md`** — tables by skill: material, level, what it is about.
 
 **`prompts/en.md`** — example requests; tables by section: prompt, what it does, when to use it. Only the English version is in the repository. During setup the agent translates it into the learner's language as `prompts/<code>.md` (ISO 639-1 code, e.g. `ru.md`); these files stay local. Saved prompts are added to every version.
 

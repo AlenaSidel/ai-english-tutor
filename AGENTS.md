@@ -37,7 +37,7 @@ If rules conflict, the learner's direct request in the conversation takes priori
 Everything personal — profile, lessons, exercises, progress — is stored only in the learner's folder `users/<name>/`. Lessons are built from the profile, and their examples are personal. Do not write personal data to shared files (`templates/`, `prompts/`, the skills, the READMEs).
 
 **Without asking:**
-- If a required file or learner folder is missing (progress log, phrases file, `lessons/`, `exercises/`), create it from the shared `templates/`, with labels in English, as described in `.agents/skills/setup/SKILL.md`.
+- If a required file or learner folder is missing (progress log, phrases file, `materials/materials.md`, `lessons/`, `exercises/`), create it from the shared `templates/`, with labels in English, as described in `.agents/skills/setup/SKILL.md`.
 - New lesson: theory goes to `users/<name>/lessons/` (format: `templates/lesson.md`), exercises to `users/<name>/exercises/` (format: `templates/exercise.md`), with identical file names. Write the titles and labels (headings, captions, instructions) in English; the review heading is the one from the profile. Use the same wording as in the learner's earlier lessons and exercises, so labels stay consistent. Add links to both files to the progress log.
 - Make new, varied characters in pictures. Follow the style of `templates/pictures/`.
 - In examples, put the studied words in **bold**. Put ` // ` before every translation: on the next line, or in the same table cell. The page hides it until the learner asks for it.
